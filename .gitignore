@@ -1,0 +1,13 @@
+# secrets and signing keys
+.env
+*.keystore
+
+# work data
+sprintproof/*.xlsx
+
+# generated or too large for GitHub
+__pycache__/
+node_modules/
+*.exe
+*.apk
+*.idsig

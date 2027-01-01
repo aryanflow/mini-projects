@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="stylesheet" href="tw.css"><link rel="stylesheet" href="app.css"></head><body><div id="root"></div><script>const gi=Storage.prototype.getItem;Storage.prototype.getItem=function(k){return k==="dark"?"true":gi.call(this,k)};
+window.AndroidBridge={post(s){const m=JSON.parse(s);const r=o=>setTimeout(()=>window.onNative(o),20);
+if(m.type==="ready")setTimeout(()=>window.onNative({type:"resume"}),10);
+if(m.type==="probe")r({type:"phoneIp",ip:"192.168.0.9"});
+if(m.type==="send"&&m.data==="POSTIP")r({type:"udp",from:"192.168.0.104",data:"AryanTV   IP*: 192.168.0.104"});
+if(m.type==="send"&&m.data.includes("TVIP="))r({type:"udp",from:"192.168.0.104",data:'192.168.0.9&ap*s=[{"name":"YouTube","pkg":"a"},{"name":"Netflix","pkg":"b"},{"name":"Prime Video","pkg":"c"},{"name":"Hotstar","pkg":"d"},{"name":"Browser","pkg":"e"},{"name":"MiraCast","pkg":"f"},{"name":"Settings","pkg":"g"},{"name":"Aptoide TV","pkg":"h"},{"name":"FileBrowser","pkg":"i"},]'})}};
+localStorage.setItem("tv",JSON.stringify({name:"AryanTV",ip:"192.168.0.104"}));
+setTimeout(()=>document.querySelectorAll("nav button")[3].click(),500);</script><script src="app.js"></script></body></html>
